@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Chúc Mừng Sinh Nhật!</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Comic Sans MS', sans-serif;
+    background: #a2d2ff; /* pastel xanh dương */
+    overflow: hidden;
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 4em;
+    color: #ffffff;
+    margin-top: 60px;
+    text-shadow: 2px 2px 5px #6fa8dc;
+  }
+
+  #btnStart {
+    display: block;
+    margin: 20px auto;
+    padding: 10px 20px;
+    font-size: 1.5em;
+    background: #ffffffaa;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  #btnStart:hover {
+    background: #ffffff;
+  }
+
+  #wishBox {
+    display: none;
+    width: 60%;
+    margin: 20px auto;
+    padding: 20px;
+    background: #ffffffaa;
+    border-radius: 15px;
+    text-align: center;
+    font-size: 1.5em;
+    color: #023e8a;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+  }
+
+  #btnNext {
+    display: none;
+    margin: 10px auto 40px;
+    display: block;
+    padding: 8px 16px;
+    font-size: 1.2em;
+    background: #ffffffaa;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  #btnNext:hover {
+    background: #ffffff;
+  }
+
+  /* bông tuyết */
+  canvas {
+    position: fixed;
+    top:0;
+    left:0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<h1>🎉 Chúc Mừng Sinh Nhật Ý phiên bản 3 mét bẻ đôi :>>🎉🍰</h1>
+<button id="btnStart">Mở lời chúc</button>
+
+<div id="wishBox"></div>
+<button id="btnNext">Next</button>
+
+<canvas id="snow"></canvas>
+
+<script>
+const wishes = [
+  "Chúc bà luôn hạnh phúc cùng gia đình",
+  "Chúc bà có thật nhiều bạn bè, hong cô đơn<3",
+  "Chúc bà luon xinh đẹp và học giỏi",
+  "Chúc bà sớm chinh phục được tiếng Nga và đi du học :D",
+  "Chúc bà sẽ được đến Nga với một mùa đông <cháy bỏng> =)))",
+  "Chúc bà có thật nhiều sức khỏe và năng lượng tích cực ^^",
+  "Chúc bà luôn được yêu thương ^v^",
+  "Chúc bà có thật nhiều kỷ niệm đẹp",
+  "Chúc mọi điều tốt lành luôn đến với bà - như cách bà lan tỏa năng lượng đến người khác~^v^~",
+    "Và cao lên tý nha ;-;"
+];
+
+let current = 0;
+
+const btnStart = document.getElementById('btnStart');
+const wishBox = document.getElementById('wishBox');
+const btnNext = document.getElementById('btnNext');
+
+btnStart.addEventListener('click', () => {
+  btnStart.style.display = 'none';
+  wishBox.style.display = 'block';
+  btnNext.style.display = 'block';
+  wishBox.textContent = wishes[current];
+});
+
+btnNext.addEventListener('click', () => {
+  current++;
+  if(current >= wishes.length) {
+    current = 0; // quay lại đầu
+  }
+  wishBox.textContent = wishes[current];
+});
+
+/* bông tuyết */
+const canvas = document.getElementById('snow');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const numFlakes = 100;
+const flakes = [];
+
+for(let i=0; i<numFlakes; i++){
+  flakes.push({
+    x: Math.random()*canvas.width,
+    y: Math.random()*canvas.height,
+    r: Math.random()*4 + 1,
+    d: Math.random()*numFlakes
+  });
+}
+
+function drawSnow(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle = "white";
+  ctx.beginPath();
+  for(let i=0; i<numFlakes; i++){
+    let f = flakes[i];
+    ctx.moveTo(f.x,f.y);
+    ctx.arc(f.x,f.y,f.r,0,Math.PI*2,true);
+  }
+  ctx.fill();
+  moveSnow();
+}
+
+let angle = 0;
+function moveSnow(){
+  angle += 0.01;
+  for(let i=0;i<numFlakes;i++){
+    let f = flakes[i];
+    f.y += Math.cos(angle + f.d) + 1 + f.r/2;
+    f.x += Math.sin(angle) * 2;
+
+    if(f.y > canvas.height){
+      flakes[i] = {x: Math.random()*canvas.width, y:0, r:f.r, d:f.d};
+    }
+  }
+}
+
+setInterval(drawSnow, 30);
+</script>
+
+</body>
+</html>
